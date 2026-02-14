@@ -2,13 +2,29 @@
 
 Parametric OpenSCAD files for the enclosure, camera mount, and nozzle mount.
 
-## Files
+## Enclosure
 
-| File | Description |
-|------|-------------|
-| `enclosure.scad` | Two-piece snap-fit box for Pi 5 + relay module. Cutouts for USB-C, barrel jack, ribbon cable, and solenoid wiring. Ventilation slots, mounting tabs. |
-| `camera_mount.scad` | Adjustable tilt bracket for OV5647 or Pi Camera Module. Pivots on M5 bolt for angle adjustment. |
-| `nozzle_mount.scad` | Clamp for 13mm poly tube with pivot base. Aims the spray nozzle at the food bowl. |
+Two-piece snap-fit box for Pi 5 + relay module. Cutouts for USB-C, barrel jack, ribbon cable, and solenoid wiring. Ventilation slots on base and lid. Mounting tabs with screw holes.
+
+| Print layout | Assembled |
+|:---:|:---:|
+| ![Enclosure print layout](images/enclosure_print.png) | ![Enclosure assembled](images/enclosure_assembled.png) |
+
+## Camera Mount
+
+Adjustable tilt bracket for OV5647 or Pi Camera Module. Base plate screws to enclosure lid or wall. Tilt arm pivots on M5 bolt for angle adjustment. Camera cradle has lens hole and M2 mounting holes.
+
+| Print layout | Assembled |
+|:---:|:---:|
+| ![Camera mount print layout](images/camera_mount_print.png) | ![Camera mount assembled](images/camera_mount_assembled.png) |
+
+## Nozzle Mount
+
+Clamp for 13mm poly irrigation tube with pivot base. Two-piece hinged jaw clamps the tube, M3 bolt tightens. Base screws to wall or shelf, pivot joint allows aim adjustment.
+
+| Print layout | Assembled |
+|:---:|:---:|
+| ![Nozzle mount print layout](images/nozzle_mount_print.png) | ![Nozzle mount assembled](images/nozzle_mount_assembled.png) |
 
 ## How to Use
 

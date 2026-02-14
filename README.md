@@ -164,19 +164,21 @@ Everything below is easy to source in New Zealand. Budget is roughly **$220-270 
 
 ### 3D Printed Parts
 
-With a Bambu Lab printer you can print everything you'd otherwise buy as an enclosure. Print in PETG or ASA for water/UV resistance (PLA will warp outdoors).
+With a Bambu Lab printer you can print everything you'd otherwise buy as an enclosure. Print in PETG or ASA for water/UV resistance (PLA will warp outdoors). Parametric OpenSCAD source files are in [`cad/`](cad/) -- see [`cad/README.md`](cad/README.md) for full details, print settings, and hardware list.
 
-**Enclosure** -- A two-piece snap-fit box sized for the Pi 5 + relay module, with:
-- Cutouts for USB-C power, 12V barrel jack, and camera ribbon cable
-- Cable gland holes for the solenoid wiring
-- Mounting tabs or screw holes for wall/shelf mounting near the food bowl
-- Ventilation slots (the Pi runs warm under continuous inference)
+**Enclosure** -- Two-piece snap-fit box for Pi 5 + relay module with cable cutouts, vent slots, and mounting tabs.
 
-**Camera mount** -- A small adjustable bracket that clips onto the enclosure lid or mounts separately, angled down at the food bowl. The OV5647 module is a 25x24mm board with two M2 mounting holes.
+![Enclosure](cad/images/enclosure_print.png)
 
-**Nozzle mount** -- A bracket to aim the spray nozzle at the bowl area. Can be a simple tube clamp with a pivot.
+**Camera mount** -- Adjustable tilt bracket. Base plate screws to enclosure lid or wall, tilt arm pivots on M5 bolt.
 
-**Tip**: Print the enclosure with 3+ walls and 30%+ infill for rigidity. Add a silicone gasket strip on the lid seam if this is anywhere near the spray zone. The camera lens opening should be recessed slightly to avoid water droplets.
+![Camera mount](cad/images/camera_mount_print.png)
+
+**Nozzle mount** -- 13mm poly tube clamp with hinged jaw and pivot base for aim adjustment.
+
+![Nozzle mount](cad/images/nozzle_mount_print.png)
+
+**Tip**: Print with 3+ walls and 30%+ infill. Add a silicone gasket strip on the enclosure lid seam if it's anywhere near the spray zone.
 
 ### Wiring
 
