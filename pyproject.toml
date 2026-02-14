@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pawncamp"
+version = "0.1.0"
+description = "AI cat recognition + water spray deterrent for Raspberry Pi"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+    "PyYAML>=6.0",
+    "tflite-runtime>=2.14; platform_machine=='aarch64'",
+]
+
+[project.optional-dependencies]
+pi = [
+    "picamera2>=0.3",
+    "RPi.GPIO>=0.7",
+]
+training = [
+    "tensorflow>=2.15",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.3",
+]
+notifications = [
+    "httpx>=0.25",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-mock>=3.12",
+]
+
+[project.scripts]
+pawncamp = "pawncamp.__main__:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

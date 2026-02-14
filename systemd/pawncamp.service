@@ -1,0 +1,20 @@
+[Unit]
+Description=Pawncamp - AI Cat Recognition + Water Spray Deterrent
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/pawncamp
+ExecStart=/home/pi/pawncamp/.venv/bin/python -m pawncamp --config /home/pi/pawncamp/config.yaml
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Safety: stop gracefully (SIGTERM triggers emergency_stop)
+TimeoutStopSec=5
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

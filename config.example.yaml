@@ -1,0 +1,56 @@
+# Pawncamp configuration
+
+camera:
+  # "picamera2" on Raspberry Pi, "opencv" for development
+  backend: opencv
+  width: 640
+  height: 480
+  framerate: 15
+
+motion:
+  # Gaussian blur kernel size (must be odd)
+  blur_size: 21
+  # Pixel difference threshold (0-255)
+  threshold: 30
+  # Minimum contour area in pixels to count as motion
+  min_area: 3000
+  # EMA alpha for background model update
+  background_alpha: 0.05
+
+classifier:
+  # Path to TFLite model file
+  model_path: models/pawncamp.tflite
+  # Model input size (square)
+  input_size: 160
+  # Class labels in order matching model output
+  labels:
+    - migloo
+    - rewi
+    - no_cat
+  # Minimum confidence to act on a classification
+  confidence_threshold: 0.85
+
+deterrent:
+  # GPIO pin number (BCM) for solenoid relay
+  gpio_pin: 17
+  # Spray duration in seconds
+  spray_duration: 0.5
+  # Maximum spray duration hard cap (seconds)
+  max_spray_duration: 2.0
+  # Minimum seconds between sprays
+  cooldown: 10.0
+  # Master enable (set false to disable spray globally)
+  enabled: true
+
+notifications:
+  # Set to true and fill in keys to enable Pushover notifications
+  enabled: false
+  pushover_token: ""
+  pushover_user: ""
+  # Send a snapshot image with each notification
+  send_snapshot: true
+
+logging:
+  level: INFO
+  # Directory for event snapshots
+  snapshot_dir: snapshots
