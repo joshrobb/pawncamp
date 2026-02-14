@@ -18,7 +18,7 @@ Fail-safe philosophy: when in doubt, do NOT spray. The `no_cat` class reduces fa
 - Pi Camera Module
 - 12V solenoid valve + relay module on GPIO (default: pin 17)
 - 12V power supply for solenoid
-- 3D-printed enclosure + camera mount (STLs in `cad/` -- designed for Bambu Lab printers)
+- 3D-printed enclosure + camera mount (parametric OpenSCAD files in [`cad/`](cad/) -- export to STL and slice in Bambu Studio)
 
 See [Hardware Guide](#hardware-guide) below for a full NZ shopping list with prices and sourcing tips.
 
@@ -194,3 +194,97 @@ Pi GND ──────────── GND │  Module  │ COM ─── 1
 3. **Common ground**: Connect the 12V PSU negative to the Pi's GND. This is essential for the relay module to switch reliably.
 
 The relay's normally-open (NO) contact means the solenoid is off by default and only fires when GPIO 17 goes high. If power fails, the valve stays closed.
+
+### Assembly
+
+Here's how all the pieces fit together, from water supply through to food bowl.
+
+**Water path:**
+```
+Garden tap
+  → tap connector (Bunnings snap-on fitting)
+    → 13mm poly tube (short run from tap to solenoid)
+      → 1/2" BSP barb adapter
+        → solenoid valve (12V DC, normally closed)
+          → 1/2" BSP barb adapter
+            → 13mm poly tube (short run from solenoid to nozzle)
+              → adjustable nozzle (aimed at food bowl)
+```
+
+Hose clamp every barb connection. The solenoid sits inline -- when the valve is closed (default), no water flows. When GPIO fires the relay, the valve opens and water sprays through the nozzle.
+
+**Electronics enclosure (3D printed):**
+```
+┌─────────────────────────────────────────────────┐
+│  ┌────────────────┐   ┌──────────────────────┐  │
+│  │                │   │                      │  │
+│  │  Relay module  │   │   Raspberry Pi 5     │  │
+│  │   (on left)    │   │   (on right,         │  │
+│  │                │   │    M2 screws into     │  │
+│  │                │   │    printed standoffs) │  │
+│  └────────────────┘   └──────────────────────┘  │
+│                                                  │
+│  ◯ barrel jack    [ribbon slot]   [USB-C cutout] │
+└──────────────────────────────────────────────────┘
+  ↑ mounting tabs (screw to wall/shelf near food bowl)
+```
+
+The Pi and relay sit side by side in the bottom half of the enclosure. Three cables run out through the cutouts: USB-C power in, 12V barrel jack in (to relay + solenoid), and the camera ribbon cable out through the back wall. Two wires run from the relay's NO/COM terminals out through a grommet hole to the solenoid valve.
+
+**Camera mount (3D printed):**
+```
+        [camera PCB in cradle]
+               │
+          [tilt arm]  ← angle adjustable via M5 pivot
+               │
+          [base plate] ← screwed to enclosure lid or nearby wall
+```
+
+The camera points down at the food bowl from above. Mount it 30-50cm above the bowl, angled so the full bowl area is in frame. The tilt arm pivots on an M5 bolt -- tighten the nyloc nut just enough that it holds position but you can adjust by hand.
+
+**Nozzle mount (3D printed):**
+```
+        [13mm poly tube in clamp jaws]
+               │
+          [pivot joint]  ← aim adjustment
+               │
+          [base plate]   ← screwed to wall/shelf
+```
+
+Mount the nozzle 30-50cm from the bowl, off to one side so it doesn't block the camera's view. Angle the spray across the bowl area -- you want an intruder cat to catch a short burst from the side, not a stream aimed where Migloo eats.
+
+**Physical layout near the food bowl:**
+```
+        wall / shelf
+     ┌──────────────────┐
+     │  [enclosure]     │  ← Pi + relay, mounted high
+     │  [camera mount]  │  ← looks down at bowl
+     │                  │
+     │  [nozzle mount]  │  ← off to one side, aimed across bowl
+     │        \         │
+     │         \  spray │
+     │    ┌─────→───┐   │
+     │    │  food   │   │
+     │    │  bowl   │   │
+     │    └─────────┘   │
+     │                  │
+     └──────────────────┘
+
+     [solenoid valve]  ← inline in the poly tube, can be
+                         mounted on the wall or just left
+                         on the ground behind the setup
+
+     [garden tap] ← poly tube runs back to water supply
+```
+
+**Step-by-step assembly:**
+
+1. **Print the parts** -- enclosure, lid, camera mount, nozzle mount in PETG/ASA (see [`cad/README.md`](cad/README.md) for print settings)
+2. **Mount the Pi** -- M2 screws through the board into the enclosure standoffs. Connect the camera ribbon cable before closing the lid.
+3. **Mount the relay** -- sit it next to the Pi (friction fit or double-sided tape). Wire GPIO 17, 5V, GND with jumper wires.
+4. **Wire the solenoid circuit** -- 12V PSU → barrel jack → relay COM, relay NO → solenoid +, solenoid - → PSU -. Run the solenoid wires out through the grommet hole.
+5. **Plumb the water** -- tap connector → poly tube → barb adapter → solenoid → barb adapter → poly tube → nozzle. Hose clamp all barb fittings.
+6. **Mount everything** -- screw the enclosure to the wall/shelf above the food bowl. Attach the camera mount, point it down at the bowl. Mount the nozzle off to one side, aimed across the bowl.
+7. **Test** -- turn on the tap, run `python tools/test_spray.py` to verify the solenoid fires and water hits the bowl area. Adjust nozzle aim.
+8. **Collect training data** -- run `python tools/collect_images.py` for a few days to gather images of Migloo and any intruders eating.
+9. **Train and deploy** -- label images, train the model, copy `.tflite` to the Pi, run `python -m pawncamp --dry-run` to verify classifications, then go live.
